@@ -32,13 +32,13 @@ useless team members.
 
 When LIVE is called and the round begins, firefights can immediately break out.
 Whether encountered directly outside of your starting point or after the convoy
-entered the area of operations, bombs and bullets will start flying eventually.
+has entered the area of operations, bombs and bullets will start flying eventually.
 This is when the real heat of realism kicks in; remember, each soldier has one
 life and dead men tell no tales. With adrenaline pumping through their veins,
 squads will push up to engage with the enemy or dig into their defensive
-positions. It is during this flash of early engagements where battles can be
+positions. It is during this flash of early engagements that battles can be
 decided as team leaders move elements to respond to each new arriving threat
-and on the ground each soldier reacts to the ever changing tides of the
+and on the ground each soldier reacts to the ever-changing tides of the
 fighting. With solid lines of communication and teamwork, however, just about
 any threat can be overcome.
 
@@ -47,9 +47,9 @@ any threat can be overcome.
 As the round goes on one can expect to make a beeline for their squad's
 intended objective. Whether it be the elimination or retrieval of a VIP, the
 destruction of an enemy armored asset, or the removal of all OpFor in the area
-of operation, that objective MUST be secured. Team leadership and squad
+of operations, that objective MUST be secured. Team leadership and squad
 leadership will work in concert, directing what remains of their initial
 attacks and changing up their plans on the fly to complete these objectives. It
-is here when the ground pounders truly shine as no plan survives contact with
+is here that the ground pounders truly shine as no plan survives contact with
 the enemy and the actions of a single rifleman can single-handedly snatch
 victory from the jaws of defeat.

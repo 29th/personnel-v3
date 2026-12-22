@@ -2,18 +2,17 @@
 
 For those units interested in organizing, inviting, and/or attending events
 alongside the 29th such as official scrimmages, all queries may be directed to
-Community Contact representatives. They can be found below. We prefer that you
-start with making a post in the boards linked corresponding to your game but if
-you need to last resort contact them make sure to contact the people that also
-correspond to your game.
+our Community Contact representatives, listed below. We prefer that you start by
+making a post in the board for your game. If you need to contact someone
+directly, please choose a representative for that game.
 
 ### Arma Reforger
 
 [Arma Reforger Forum](https://forums.29th.org/c/public-discussion/public-relations-arma-3/188/none)
 
-- [1Lt. Ericksen](https://www.29th.org/members/nielsen)
-  ([steam](https://steamcommunity.com/profiles/76561198082702822))
-- [WO1 Murray](https://www.29th.org/members/erik-n-murray)
+- [Cpt. Bruneau](https://www.29th.org/members/bruneau)
+  ([steam](https://steamcommunity.com/id/Bruneau/))
+- [2Lt. Murray](https://www.29th.org/members/erik-n-murray)
   ([steam](https://steamcommunity.com/profiles/76561198050461699))
 - [Cpl. Hapers](https://www.29th.org/members/hapers)
   ([steam](https://steamcommunity.com/id/Stijntjehap/))
