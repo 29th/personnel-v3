@@ -68,11 +68,23 @@ class UserTest < ActiveSupport::TestCase
     ]
     inactive_users = inactive_subjects.map(&:user)
 
-    query_date = 1.week.ago
+    query_date = 1.week.ago.to_date
     active_users = User.active(query_date).all
     assert_equal 3, active_users.size
     inactive_users.each do |user|
       refute_includes active_users, user
+    end
+  end
+
+  test "active_assignments uses the local date when it's still yesterday in UTC" do
+    travel_to Time.utc(2026, 12, 22, 22) do
+      Time.use_zone("Sydney") do # 9 AM on the 23rd
+        user = create(:user)
+        create(:assignment, user: user, end_date: Date.current)
+        new_assignment = create(:assignment, user: user, start_date: Date.current)
+
+        assert_equal [new_assignment], user.active_assignments.to_a
+      end
     end
   end
 

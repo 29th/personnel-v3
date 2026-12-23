@@ -77,7 +77,7 @@ class Unit < ApplicationRecord
   end
 
   def end_assignments
-    assignments.active.update_all(end_date: Date.today)
+    assignments.active.update_all(end_date: Date.current)
   end
 
   def prepare_slug

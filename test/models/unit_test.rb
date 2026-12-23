@@ -54,6 +54,17 @@ class UnitTest < ActiveSupport::TestCase
     assert_equal "/#{new_parent.id}/", child[:path]
   end
 
+  test "end_assignments uses the local date when it's already tomorrow in UTC" do
+    travel_to Time.utc(2026, 12, 23, 2) do # 9 PM on the 22nd, Eastern
+      assignment = create(:assignment)
+
+      assignment.unit.end_assignments
+
+      assert_equal Date.new(2026, 12, 22), assignment.reload.end_date
+      assert_empty Assignment.active
+    end
+  end
+
   test "end_assignments ends active assignments" do
     unit = create(:unit)
     active_assignments = [
@@ -66,7 +77,7 @@ class UnitTest < ActiveSupport::TestCase
 
     active_assignments.each do |assignment|
       assignment.reload
-      assert_equal Date.today, assignment.end_date
+      assert_equal Date.current, assignment.end_date
     end
 
     assert_equal Date.yesterday, inactive_assignment.end_date
