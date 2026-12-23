@@ -47,6 +47,11 @@ module Manage
       end
     end
 
+    test "manage/dashboard renders with a mix of audited records" do
+      get manage_dashboard_url, params: {per_page: 50}
+      assert_response :success
+    end
+
     private
 
     # One record per resource so the index tables actually render rows
