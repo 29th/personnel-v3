@@ -36,7 +36,7 @@ class AssignmentTest < ActiveSupport::TestCase
       create(:assignment, start_date: 1.week.ago + 1.day)
     ]
 
-    query_date = 1.week.ago
+    query_date = 1.week.ago.to_date
     active_assignments = Assignment.active(query_date).all
     assert_equal 3, active_assignments.size
     inactive_subjects.each do |subject|
