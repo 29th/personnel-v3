@@ -12,6 +12,6 @@ class ReverseProxyControllerTest < ActionDispatch::IntegrationTest
     get "/bans/"
 
     assert_response :redirect
-    assert_match "forums.29th.org", response.location
+    assert_match %r{\Ahttps://forums\.29th\.org/c/.*ban-disputes}, response.location
   end
 end

@@ -1,0 +1,34 @@
+<%# To change the chart, edit these lists. The numbers are the center of each logo.
+    A company or platoon hangs under the unit its row names. %>
+<%
+  battalions = [["1st Battalion", 405], ["2nd Battalion", 1255]]
+  staff = [["S-1 Personnel", 948], ["S-2 Intelligence", 1174], ["S-3 Operations", 1406], ["S-4 Logistics", 1614]]
+  companies = [
+    ["Able Company", 190, "1st Battalion", "reforger", {"1st Platoon" => 98, "2nd Platoon" => 282}],
+    ["Dog Company", 620, "1st Battalion", "rs2", {"1st Platoon" => 528, "2nd Platoon" => 712}],
+    ["Easy Company", 1050, "2nd Battalion", "squad", {"1st Platoon" => 958, "2nd Platoon" => 1142}],
+    ["Fox Company", 1460, "2nd Battalion", "squad", {"1st Platoon" => 1460}]
+  ]
+  tile = ->(logo, x, y, label, size = 26) do
+    tag.image(href: image_path("structure/#{logo}.png"), x: x - 77, y: y, width: 154, height: 105) +
+      tag.text(label.upcase, x: x, y: y + 136, "font-size": size)
+  end
+%>
+<div class="unit-structure">
+<svg viewBox="0 0 1720 1015" role="group" aria-label="Unit structure of the 116th Infantry Regiment">
+  <path d="M830 152V452M555 238H<%= staff.last.last %><%= staff.map { |_, x| "M#{x} 238V260" }.join %>M<%= battalions.first.last %> 474V452H<%= battalions.last.last %>V474" />
+  <%= tile.call("crest", 830, 0, "116th Regiment", 32) %>
+  <%= tile.call("reserve", 470, 186, "Reserve Platoon") %>
+  <% staff.each do |name, x| %><%= tile.call("crest", x, 260, name) %><% end %>
+  <% battalions.each do |name, x| %>
+    <% under = companies.select { |company| company[2] == name }.map(&:second) %>
+    <path d="M<%= x %> 628V652M<%= under.min %> 674V652H<%= under.max %>V674" />
+    <%= tile.call("crest", x, 474, name, 32) %>
+  <% end %>
+  <% companies.each do |name, x, _battalion, logo, platoons| %>
+    <path d="M<%= x %> 826V848M<%= platoons.values.min %> 868V848H<%= platoons.values.max %>V868" />
+    <%= tile.call(logo, x, 674, name, 32) %>
+    <% platoons.each do |platoon, px| %><%= tile.call(logo, px, 868, platoon) %><% end %>
+  <% end %>
+</svg>
+</div>

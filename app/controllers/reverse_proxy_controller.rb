@@ -18,8 +18,7 @@ class ReverseProxyController < ApplicationController
   end
 
   def bans
-    # TODO: Update to use new discourse topic
-    redirect_to "https://forums.29th.org/discussion/25818/how-to-dispute-your-ban",
+    redirect_to "https://forums.29th.org/c/public-discussion/ban-disputes/186",
       allow_other_host: true
   end
 
