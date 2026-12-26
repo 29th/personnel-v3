@@ -7,8 +7,8 @@ module EnlistmentsHelper
 
   def timezone_opts
     [
-      ["7pm Eastern (midnight UK time)", "est"],
-      ["2pm Eastern (7pm UK time)", "gmt"],
+      ["7pm EST (Midnight GMT)", "est"],
+      ["2pm EST (7pm GMT)", "gmt"],
       ["Any", "any_timezone"]
     ]
   end
