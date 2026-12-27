@@ -50,12 +50,14 @@ class Event < ApplicationRecord
 
   self.skip_time_zone_conversion_for_attributes = [:datetime, :report_posting_date, :report_edit_date]
 
+  # Assignments and Extended LOAs run by date, so both go by the date where the
+  # event takes place. An evening drill in the US is already the next day in UTC.
   def expected_users
-    unit.subtree_users.active(starts_at).includes(:rank)
+    unit.subtree_users.active(starts_at_local.to_date).includes(:rank)
   end
 
   def extended_loas
-    ExtendedLOA.active(starts_at)
+    ExtendedLOA.active(starts_at_local.to_date)
       .where(member_id: expected_users.ids)
   end
 
