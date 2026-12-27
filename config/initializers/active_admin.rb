@@ -11,14 +11,14 @@ ActiveAdmin.setup do |config|
   # Set the link url for the title. For example, to take
   # users to your main site. Defaults to no link.
   #
-  # config.site_title_link = "/"
+  config.site_title_link = "/"
 
   # Set an optional image to be displayed for the header
   # instead of a string (overrides :site_title)
   #
   # Note: Aim for an image that's 21px high so it fits in the header.
   #
-  # config.site_title_image = "logo.png"
+  config.site_title_image = "29th-forum-logo.png"
 
   # == Load Paths
   #
@@ -361,6 +361,7 @@ module AdminPageLayoutOverride
   def build_active_admin_head(*args)
     within head do
       text_node stylesheet_link_tag "country_flags"
+      text_node stylesheet_link_tag "https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
     end
 
     super
