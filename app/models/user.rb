@@ -9,8 +9,8 @@ class User < ApplicationRecord
 
   has_many :assignments, dependent: :delete_all, foreign_key: "member_id"
   has_many :active_assignments, -> {
-    where("assignments.start_date <= ?", Date.today)
-      .merge(where("assignments.end_date > ?", Date.today).or(where(end_date: nil)))
+    where("assignments.start_date <= ?", Date.current)
+      .merge(where("assignments.end_date > ?", Date.current).or(where(end_date: nil)))
   }, class_name: "Assignment", foreign_key: "member_id"
 
   has_many :non_training_assignments, -> {

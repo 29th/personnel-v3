@@ -260,6 +260,7 @@ FactoryBot.define do
     last_name { Faker::Name.last_name }
     steam_id { Faker::Number.number(digits: 17).to_s }
     forum_member_id { FactoryBot.generate(:random_id) }
+    time_zone { "Eastern Time (US & Canada)" } # matches config.time_zone
 
     transient do
       rank_abbr { nil }
@@ -274,6 +275,7 @@ FactoryBot.define do
     trait :unregistered do
       first_name { nil }
       last_name { nil }
+      time_zone { "Europe/London" }
 
       initialize_with {
         create(:rank, name: "Recruit", abbr: "Rec.")
@@ -283,7 +285,7 @@ FactoryBot.define do
           "info" => {
             "nickname" => Faker::Internet.username,
             "email" => Faker::Internet.email,
-            "time_zone" => "Europe/London"
+            "time_zone" => time_zone
           }
         })
       }
@@ -302,7 +304,7 @@ FactoryBot.define do
     unit
     type { "Squad Drills" }
     mandatory { false }
-    starts_at { 1.hour.from_now }
+    starts_at { [1.hour.from_now, Time.current.change(hour: 23, min: 59)].min } # always today
     datetime { 1.hour.from_now.in_time_zone("Eastern Time (US & Canada)") }
     time_zone { "Eastern Time (US & Canada)" }
     server

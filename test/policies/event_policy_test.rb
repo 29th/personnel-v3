@@ -119,7 +119,7 @@ class EventPolicyTest < ActiveSupport::TestCase
     user = create(:user)
     create(:assignment, user: user, unit: unit)
     create(:permission, abbr: "event_aar", unit: unit)
-    event = create(:event, starts_at: 1.hour.from_now, unit: unit)
+    event = create(:event, starts_at: Time.current.change(hour: 23, min: 59), unit: unit)
 
     assert_permit user, event, :aar
   end
