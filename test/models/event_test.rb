@@ -63,6 +63,32 @@ class EventTest < ActiveSupport::TestCase
     assert_includes expected_users, subject_user
   end
 
+  test "expected_users goes by the event's local date, not the UTC date" do
+    unit = create(:unit)
+    leaver, joiner = create_list(:user, 2)
+    create(:assignment, user: leaver, unit: unit, start_date: "2026-01-01", end_date: "2026-01-09")
+    create(:assignment, user: joiner, unit: unit, start_date: "2026-01-09")
+    # Thursday January 8th, 8 PM Eastern
+    event = create(:event, unit: unit, starts_at: Time.utc(2026, 1, 9, 1))
+
+    assert_equal [leaver], event.expected_users.to_a
+  end
+
+  test "extended_loas goes by the event's local date in any viewer's time zone" do
+    unit = create(:unit)
+    away, back = create_list(:user, 2)
+    [away, back].each { |user| create(:assignment, user: user, unit: unit, start_date: "2026-01-01") }
+    create(:extended_loa, user: away, start_date: "2026-01-02", end_date: "2026-01-08")
+    create(:extended_loa, user: back, start_date: "2026-01-09", end_date: "2026-01-20")
+    event = create(:event, unit: unit, starts_at: Time.utc(2026, 1, 9, 1))
+
+    ["UTC", "Eastern Time (US & Canada)", "Sydney"].each do |zone|
+      Time.use_zone(zone) do
+        assert_equal [away.id], Event.find(event.id).extended_loas.pluck(:member_id), zone
+      end
+    end
+  end
+
   # e.g. training platoons
   test "expected_users works even if unit is inactive" do
     unit = create(:unit, active: false)
