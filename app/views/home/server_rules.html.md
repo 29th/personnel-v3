@@ -15,12 +15,12 @@ The 29th Infantry Division public servers are realism servers. This means that w
 
 Report rule-breaking to the highest ranking 29th member present.
 
-To dispute a ban, go to [www.29th.org/bans](https://www.29th.org/bans)
+To dispute a ban, go to [www.29th.org/bans](https://www.29th.org/bans).
 
-### Aditional Rules for *Squad*
+### Additional Rules for *Squad*
 
 - Do not camp enemy main.
 - Vehicles that require a crewman kit must be crewed by at least two players.
 - Minimum of two players are required for a squad to be locked.
-- All players must be actively part of a squad. AFK or unassigfned players will be removed.
-- Creating squads then promtly leaving or passing off leadership to others will result in a kick.
+- All players must be actively part of a squad. AFK or unassigned players will be removed.
+- Creating squads then promptly leaving or passing off leadership to others will result in a kick.

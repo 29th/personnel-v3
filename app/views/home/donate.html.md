@@ -4,41 +4,27 @@
 
 ### After you donate:
 
-Please send a PM to [2Lt. Griffin](http://forums.29th.org/messages/add/2lt%20Griffin),
-Chief Finance Officer, with the email address you used to donate, so
-that your donation can be identified as coming from you.
+Please send a [forum message to our Finance Corps](https://forums.29th.org/new-message?groupname=FinanceHQ)
+with the email address you used to donate, so that your donation can be
+identified as coming from you.
 
 ### Why should you donate?
 
 We thrive off your donations! Donations go towards the cost of upkeep of the
-unit along with any additional expenses that come us may it be tools for
-offices, etc. In return for your generosity, we have rewards for meeting goals
-and continued donations monthly! You can find these rewards
-[here](http://forums.29th.org/discussion/31925/donation-rewards-overhaul-and-jacket-updates).
+unit along with any additional expenses that come up, such as tools for the
+staff offices. In return for your generosity, we have rewards for recurring
+donations and for reaching donation goals.
 
 ### Where exactly does my money go?
 
 100% of donations go to paying for 29th ID expenses:
 
-- Dedicated Game Server Machine $464.35/mo
-  - Arma 3 Company Server
-  - Arma 3 Platoon Server
-  - Arma 3 WWII Server
-  - Arma 3 Development Server
-  - RS2 New York #1 Territories/Supremacy
-  - RS2 New York #2 Campaign
-  - RS2 Euro Server
-  - RS2 Company Server
-  - RS2 Platoon Server
-  - Squad Public Server
-  - Squad Euro Public Server
-  - Squad Battalion Server
-  - Squad Company Server
-  - Squad Platoon Server
-  - Squad Squad Server
-- 200-Slot Teamspeak Server: $50.99/mo
-- 29th.org Web Site: $21.90/mo
-
-**Monthly Total: $537.24**
+- Game servers
+  - Arma Reforger platoon servers in North America and Europe
+  - Arma Reforger training and development servers
+  - RS2 public, company, platoon, and Euro servers
+  - Squad company, platoon, Euro, and training servers
+- TeamSpeak server
+- 29th.org website and forums
 
 Thank you. Your support is appreciated.

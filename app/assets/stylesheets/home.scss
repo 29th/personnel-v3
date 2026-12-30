@@ -161,3 +161,25 @@ header.transparent nav {
     font-weight: bold;
   }
 }
+
+.unit-structure {
+  overflow-x: auto;
+
+  svg {
+    display: block;
+    width: 100%;
+    min-width: 640px; // stays readable on phones by scrolling inside its box
+  }
+
+  path {
+    fill: none;
+    stroke: $white;
+    stroke-width: 3;
+  }
+
+  text {
+    fill: $white;
+    font-family: Bahnschrift, "DIN Alternate", "Roboto Condensed", sans-serif;
+    text-anchor: middle;
+  }
+}

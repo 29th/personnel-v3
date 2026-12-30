@@ -11,11 +11,10 @@ Those wishing to enlist with the 29th Infantry Division must first understand
 the following:
 
 ### We do not care about your in-game skill
-Our Basic Training program will teach you all the skills you need to know to
-get by in a realism scrimmage. After Basic Training, our AIT program will teach
-you enough about your weapon to make you much better at the game. Some of the
-worst players in Darkest Hour have turned into some of the best riflemen after
-two or three weeks in the 29th.
+Basic Training teaches you how the 29th works and the basics you need for your
+first drills. Your squad trains you from there, and once you reach Private,
+First Class, you can specialize in a weapon through our Advanced Infantry
+Training (AIT) program.
 
 ### We Communicate in English
 While we understand that not everyone’s first language is English, it is our standard 
@@ -35,7 +34,7 @@ In the long run, our adherence to professionalism and discipline leads to a fun 
 
 ### Leave your Politics at the Door
 We are here to participate in a realism unit, to function as a well-oiled machine of teamwork and skill. 
-Frankly, we don’t care about your gender, race, religion, political stance, social, or economic standing. 
+Frankly, we don’t care about your gender, race, religion, political stance, or social or economic standing. 
 Your success or failure with the unit is purely due to your performance and behavior during our drills or 
 in our TS, Discord, and Forums. We strive to keep this large group of people working together easily 
 and effectively. As such, we have a long tradition of being a neutral ground when it comes to politics 
@@ -44,14 +43,19 @@ and world events. So, when you join the 29th, leave your politics at the door; i
 ### Our schedule is accommodating
 Some get overwhelmed when they hear they need to attend Basic Combat Training to join the 29th. 
 However, our Training Staff offer a range of dates and times to best match your schedule and get you through your one day of class. 
-You will then have one day of seeing a real 29th Drill. More importantly, after Basic, your schedule is 
-roughly two, one hour sessions per week – and you can miss those if something comes up! 
-There are so many different drill times that we can always work something out to fit your schedule.
+You will then have one day of seeing a real 29th Drill. More importantly, after Basic, your schedule is
+two one-hour drills per week, held between Sunday and Thursday. If something comes up, just post your
+absence on the calendar beforehand. We run drills at a range of times, and your Enlistment Liaison 
+(the member who guides you through joining once you are accepted) will help you find ones that fit your schedule.
 
 ### We focus on one weapon at a time
-All of our soldiers are trained with their specialty weapon. As we are an Infantry Battalion, most of our members are 
+All of our soldiers are trained with their specialty weapon. As we are an Infantry Regiment, most of our members are 
 Riflemen - and very good ones. Each recruit starts out using only rifles to develop a solid rifleman foundation. 
 After showing competency with the Rifleman kit, you may apply and be selected for Advanced Training in a specialty weapon system.
+
+### One realism unit per game
+While you are a member of the 29th, you may not belong to another realism unit in
+Arma Reforger, Rising Storm 2: Vietnam, or Squad. Units in other games are fine.
 
 ## Instructions
 
@@ -63,4 +67,11 @@ Here's how enlisting works:
 3. While logged in, <%= link_to 'fill out an enlistment form', new_enlistment_path %>
 4. Bookmark the page you're taken to when it's posted and check back tomorrow
    for a response
-5. Ensure to enable email notifications so you will know in the case our Enlistment Clerks need to reach out to you for any reason.
+5. Turn on email notifications on the forums, so you know when our Enlistment
+   Clerks reply
+6. Join our <%= link_to 'Discord', 'https://discord.gg/29th-id' %> and install
+   <%= link_to 'TeamSpeak', 'https://www.teamspeak.com/en/downloads/' %>, which we
+   use for training and drills
+7. Once you are accepted, your Enlistment Liaison will contact you by forum
+   message and on Steam or Discord to agree on a date for Basic Combat Training.
+   Sessions run Sunday to Wednesday at 2pm or 7pm Eastern
