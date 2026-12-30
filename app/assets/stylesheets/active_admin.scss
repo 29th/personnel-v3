@@ -7,9 +7,104 @@
 // For example, to change the sidebar width:
 // $sidebar-width: 242px;
 
+// The colours below follow the forum's theme (github.com/29th/discourse-theme),
+// which shares its palette with the public pages' variables.scss.
+@import "variables";
+@import "activeadmin_addons/all"; // before the variables, because it sets its own $error-color
+
+$forum-header: #2d2e25;
+$forum-raised: #606257; // table headings, buttons
+$forum-muted: #b2b5a9; // placeholders, hints
+$forum-green: #6da34d;
+$forum-field: #35372c;
+$forum-field-border: #93968b;
+$forum-line: rgba($beige, 0.15);
+$forum-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.16);
+
+$body-background-color: $olive-drab;
+$primary-color: $beige; // mostly used for headings
+$secondary-color: $rifle-green;
+$text-color: #ddd;
+$link-color: $gold;
+$page-header-text-color: $beige;
+$current-menu-item-background: rgba($gold, 0.15);
+$hover-menu-item-background: $rifle-green;
+$table-stripe-color: $rifle-green;
+$table-selected-color: mix($gold, $rifle-green, 12%);
+$error-color: #ffa294;
+$blank-slate-primary-color: $beige;
+$blank-slate-border: 1px dashed $forum-field-border;
+$breadcrumbs-color: #c8ccbf;
+$breadcrumbs-separator-color: $forum-muted;
+$required-field-marker-color: $gold;
+$orderable-icon-url: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAABGCAYAAAAAVo4aAAAATklEQVR42mN48fY+AxTXAXELEp8BxgAJ/ofidmRJZAkY7kLWiRUTlKzDYmwLss5qdAl0Yyugioi3c1RyVHIoSw6azDsqOSo57CSHSY0EAFmvUNpgPSYHAAAAAElFTkSuQmCC"; // stock arrows in beige
+$menu-arrow-dark-icon-url: "data:image/png;base64,R0lGODlhBwAEAKIAAL6+vry8vIiIiJWVlf///3t7ewAAAAAAACH5BAEAAAUALAAAAAAHAAQAAAMLWLol80MoF5mQKgEAOw=="; // same as the light one
+
 // Active Admin's got SASS!
-@import "activeadmin_addons/all";
 @import "active_admin/mixins";
+
+// Active Admin builds its look from these mixins, so replacing them here, before
+// active_admin/base uses them, restyles every component without overriding each one.
+@mixin sans-family {
+  font-family: Roboto, Arial, sans-serif;
+}
+
+// Flat, like the forum: no gradients, bevels or text shadows
+@mixin gradient($start, $end) {}
+@mixin text-shadow($color: null, $x: 0, $y: 0, $blur: 0) {}
+@mixin border-colors($top, $sides, $bottom) {}
+
+@mixin primary-gradient {
+  background: $forum-header;
+}
+
+@mixin highlight-gradient {
+  background: rgba($gold, 0.3);
+}
+
+@mixin reverse-highlight-gradient {
+  background: rgba($gold, 0.4);
+}
+
+@mixin section-header {
+  background: $forum-raised;
+  border: 0;
+  color: $section-header-text-color;
+  font-size: 1em;
+  font-weight: bold;
+  line-height: 18px;
+  margin-bottom: 0.5em;
+  padding: 7px 10px;
+}
+
+@mixin section-background {
+  background: $rifle-green;
+  border-radius: 4px;
+  box-shadow: $forum-shadow;
+}
+
+@mixin forum-button($background, $hover, $color) {
+  @include basic-button;
+  background: $background;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: $color;
+  transition: background-color 0.25s ease;
+
+  &:not(.disabled):hover,
+  &:not(.disabled):active {
+    background-color: $hover;
+  }
+}
+
+@mixin default-button {
+  @include forum-button($gold, #f7d57d, $jet);
+}
+
+@mixin light-button {
+  @include forum-button($forum-raised, $forum-header, $beige);
+}
+
 @import "active_admin/base";
 @import "flatpickr/dist/themes/light.css";
 @import "tippy.js/dist/tippy.css";
@@ -55,4 +150,582 @@ span.inline-error {
   letter-spacing: 0.15em;
   padding: 3px 5px 2px 5px;
   font-size: 0.8em;
+}
+
+// Colours, sizes and corners that Active Admin and its widgets hard-code.
+// Screen only, so printed pages stay black on white.
+@media screen {
+  body {
+    font-size: 81.25%; // 13px
+  }
+
+  a,
+  a:link,
+  a:visited {
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  .select2-selection:focus-visible {
+    outline: 2px solid $gold;
+    outline-offset: 1px;
+  }
+
+  blockquote,
+  del {
+    color: $forum-muted;
+  }
+
+  // Header
+  #header {
+    box-shadow: 0 7px 21px 0 rgba(0, 0, 0, 0.07);
+    font-size: 0.923em; // 12px
+
+    h1 {
+      padding: 0 16px 0 $horizontal-page-margin;
+
+      img {
+        display: block;
+        height: 24px;
+        top: 0;
+      }
+    }
+
+    ul.tabs > li {
+      margin-right: 0;
+
+      > a {
+        border-radius: 3px;
+        padding: 6px 7px;
+      }
+
+      &.current > a {
+        color: $gold;
+      }
+
+      ul {
+        background: $forum-header;
+        border-radius: 0 4px 4px 4px;
+        box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.4);
+
+        li a:hover,
+        li.current a {
+          color: $gold;
+        }
+      }
+    }
+
+    #utility_nav {
+      color: $beige;
+    }
+  }
+
+  #title_bar {
+    background: $rifle-green;
+    box-shadow: $forum-shadow;
+  }
+
+  // Forms
+  body input:not([type]),
+  body input[type="text"],
+  body input[type="password"],
+  body input[type="email"],
+  body input[type="number"],
+  body input[type="url"],
+  body input[type="tel"],
+  body input[type="date"],
+  body input[type="time"],
+  body input[type="search"],
+  body textarea,
+  body select {
+    background-color: $forum-field;
+    border: 1px solid $forum-field-border;
+    border-radius: 3px;
+    color: $beige;
+    color-scheme: dark;
+
+    &:focus {
+      border-color: $gold;
+      box-shadow: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $gold;
+      outline-offset: 1px;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+    }
+  }
+
+  input[type="text"].date-time-picker-input {
+    width: 130px; // room for a full date and time
+  }
+
+  input[type="file"]::file-selector-button {
+    background: $forum-raised;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    color: $beige;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: $gold;
+  }
+
+  ::placeholder {
+    color: $forum-muted;
+    opacity: 1;
+  }
+
+  form {
+    fieldset > ol > li p.inline-hints {
+      color: $breadcrumbs-color;
+    }
+
+    ul.errors {
+      background: mix($deep-chestnut, $forum-header, 30%);
+    }
+  }
+
+  // Tables
+  thead th {
+    background: $forum-raised;
+  }
+
+  table.index_table {
+    border-radius: 4px;
+    box-shadow: $forum-shadow;
+
+    th {
+      &.sorted-asc,
+      &.sorted-desc {
+        background: darken($forum-raised, 8%);
+      }
+
+      &:last-child {
+        border-right: 0;
+      }
+    }
+
+    td {
+      background: $rifle-green;
+      border-bottom-color: $forum-line;
+    }
+  }
+
+  .panel_contents table th,
+  .attributes_table table th,
+  .attributes_table table td {
+    border-bottom-color: $forum-line;
+  }
+
+  .section hr,
+  .panel hr,
+  .sidebar_section hr {
+    border-bottom-color: $forum-line;
+  }
+
+  .status_tag {
+    background: $forum-raised;
+    border-radius: 3px;
+
+    &.no {
+      background: $forum-raised;
+    }
+
+    &.yes,
+    &.accepted {
+      background: $forum-green;
+      color: $jet;
+    }
+
+    &.withdrawn,
+    &.awol {
+      color: $jet;
+    }
+  }
+
+  .status_tag.denied,
+  span.inline-error {
+    background: $deep-chestnut;
+  }
+
+  // Buttons and counters around tables
+  .scopes li .count,
+  .pagination_information,
+  .pagination_information b {
+    color: $beige;
+  }
+
+  .table_tools_segmented_control li.selected a {
+    background: $forum-header;
+    color: $gold;
+  }
+
+  .pagination a,
+  .pagination span.page.current,
+  .pagination_per_page select {
+    border-radius: 3px;
+  }
+
+  .table_tools_segmented_control li {
+    &:first-child a {
+      border-bottom-left-radius: 3px;
+      border-top-left-radius: 3px;
+    }
+
+    &:last-child a {
+      border-bottom-right-radius: 3px;
+      border-top-right-radius: 3px;
+    }
+  }
+
+  // Dropdown menus
+  .dropdown_menu {
+    .dropdown_menu_button {
+      &::before {
+        display: none;
+      }
+
+      &::after {
+        border-top-color: $beige;
+      }
+    }
+
+    .dropdown_menu_nipple,
+    .dropdown_menu_nipple::before,
+    .dropdown_menu_nipple::after {
+      border-bottom-color: $forum-header;
+    }
+
+    .dropdown_menu_list_wrapper {
+      background: $forum-header;
+      border: 1px solid transparent; // drawn in high contrast mode
+      box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.4);
+
+      .dropdown_menu_list {
+        background: $forum-header;
+        border: 0;
+        box-shadow: none;
+
+        li {
+          border-bottom-color: $forum-line;
+        }
+      }
+    }
+  }
+
+  .ui-dialog {
+    box-shadow: 0 4px 37px rgba(0, 0, 0, 0.5);
+  }
+
+  .ui-widget-overlay {
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  // Messages
+  body.logged_in .flash {
+    background: mix($gold, $forum-header, 20%);
+    border-bottom: 0;
+    color: $gold;
+
+    &.flash_notice {
+      background: mix($forum-green, $forum-header, 30%);
+      border-bottom: 0;
+      color: $beige;
+    }
+
+    &.flash_error {
+      background: $deep-chestnut;
+      border-bottom: 0;
+      color: $white;
+    }
+  }
+
+  // Active Admin's date picker
+  .ui-datepicker {
+    background: none;
+    font-size: 11.5px; // the calendar has a fixed width
+
+    .ui-datepicker-header::before {
+      border-bottom-color: $forum-header;
+    }
+
+    table.ui-datepicker-calendar {
+      background-color: $rifle-green;
+      border-color: $forum-header;
+
+      thead th {
+        background-color: $forum-raised;
+        color: $beige;
+      }
+
+      tbody {
+        color: $forum-muted;
+
+        td a {
+          color: $beige;
+
+          &.ui-state-hover {
+            background-color: $forum-raised;
+          }
+
+          &.ui-state-highlight {
+            background-color: rgba($gold, 0.25);
+          }
+
+          &.ui-state-active,
+          &.ui-state-active.ui-state-hover {
+            background-color: $gold;
+            color: $jet;
+          }
+        }
+      }
+    }
+  }
+
+  // Searchable selects
+  .select2-container--default {
+    .select2-selection--single,
+    .select2-selection--multiple,
+    &.select2-container--focus .select2-selection--multiple {
+      background-color: $forum-field;
+      border: 1px solid $forum-field-border;
+      border-radius: 3px;
+    }
+
+    &.select2-container--open .select2-selection--single,
+    &.select2-container--open .select2-selection--multiple,
+    &.select2-container--focus .select2-selection--multiple {
+      border-color: $gold;
+    }
+
+    .select2-selection--single .select2-selection__rendered {
+      color: $beige;
+    }
+
+    .select2-selection--single .select2-selection__placeholder {
+      color: $forum-muted;
+    }
+
+    .select2-selection--single .select2-selection__arrow b {
+      border-top-color: $beige;
+    }
+
+    &.select2-container--open .select2-selection--single .select2-selection__arrow b {
+      border-bottom-color: $beige;
+    }
+
+    .select2-selection--multiple .select2-selection__choice {
+      background-color: $forum-raised;
+      border-color: $forum-field-border;
+      color: $beige;
+    }
+
+    .select2-selection--multiple .select2-selection__choice__remove,
+    .select2-selection--multiple .select2-selection__choice__remove:hover {
+      color: $beige;
+    }
+
+    &.select2-container--disabled .select2-selection--single,
+    &.select2-container--disabled .select2-selection--multiple {
+      background-color: $forum-raised;
+      opacity: 0.6;
+    }
+
+    .select2-results__option[aria-disabled="true"] {
+      color: $forum-muted;
+    }
+
+    .select2-results__option[aria-selected="true"] {
+      background-color: rgba($gold, 0.25);
+    }
+
+    .select2-results__option--highlighted[aria-selected] {
+      background-color: $gold;
+      color: $jet;
+    }
+  }
+
+  li.error .select2-container .select2-selection {
+    border-color: $error-color;
+  }
+
+  .select2-dropdown {
+    background-color: $forum-header;
+    border-color: $forum-field-border;
+    color: $beige;
+  }
+
+  // Multiple date picker on new events
+  .flatpickr-calendar {
+    background: $rifle-green;
+    box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.4);
+
+    &.arrowTop::before,
+    &.arrowTop::after {
+      border-bottom-color: $forum-header;
+    }
+
+    &.arrowBottom::before,
+    &.arrowBottom::after {
+      border-top-color: $forum-header;
+    }
+
+    .flatpickr-month,
+    .flatpickr-weekdays,
+    .flatpickr-weekday,
+    .flatpickr-monthDropdown-months,
+    .flatpickr-monthDropdown-months .flatpickr-monthDropdown-month {
+      background: $forum-header;
+      color: $beige;
+      fill: $beige;
+    }
+
+    .flatpickr-prev-month,
+    .flatpickr-next-month {
+      color: $beige;
+      fill: $beige;
+
+      &:hover svg {
+        fill: $gold;
+      }
+    }
+
+    .flatpickr-current-month .numInputWrapper span.arrowUp::after {
+      border-bottom-color: $beige;
+    }
+
+    .flatpickr-current-month .numInputWrapper span.arrowDown::after {
+      border-top-color: $beige;
+    }
+
+    .flatpickr-innerContainer,
+    .flatpickr-days {
+      background: $rifle-green;
+      border-color: $forum-header;
+    }
+
+    .flatpickr-day {
+      color: $beige;
+
+      &.prevMonthDay,
+      &.nextMonthDay {
+        color: $forum-muted;
+      }
+
+      &:hover,
+      &:focus {
+        background: $forum-raised;
+        border-color: $forum-raised;
+        color: $white;
+      }
+
+      &.today {
+        border-color: $gold;
+      }
+
+      &.selected {
+        background: $gold;
+        border-color: $gold;
+        color: $jet;
+      }
+    }
+  }
+
+  // Time picker on events
+  .xdsoft_datetimepicker {
+    background: $forum-header;
+    border-color: $forum-field-border;
+    color: $beige;
+
+    .xdsoft_prev,
+    .xdsoft_next,
+    .xdsoft_today_button,
+    .xdsoft_label i {
+      filter: invert(1); // black icons
+    }
+
+    button.xdsoft_prev,
+    button.xdsoft_next,
+    button.xdsoft_today_button {
+      background-color: transparent;
+    }
+
+    .xdsoft_label,
+    .xdsoft_label > .xdsoft_select {
+      background: $forum-header;
+      border-color: $forum-field-border;
+    }
+
+    .xdsoft_calendar td,
+    .xdsoft_calendar th,
+    .xdsoft_timepicker .xdsoft_time_box > div > div {
+      background: $rifle-green;
+      border-color: $forum-raised;
+      color: $beige;
+    }
+
+    .xdsoft_timepicker .xdsoft_time_box {
+      border-color: $forum-raised;
+    }
+
+    .xdsoft_calendar th {
+      background: $forum-raised;
+    }
+
+    .xdsoft_calendar td.xdsoft_today {
+      color: $gold;
+    }
+
+    .xdsoft_calendar td:hover,
+    .xdsoft_timepicker .xdsoft_time_box > div > div:hover,
+    .xdsoft_label > .xdsoft_select > div > .xdsoft_option:hover {
+      background: $forum-raised !important;
+      color: $white !important;
+    }
+
+    .xdsoft_calendar td.xdsoft_default,
+    .xdsoft_calendar td.xdsoft_current,
+    .xdsoft_timepicker .xdsoft_time_box > div > div.xdsoft_current,
+    .xdsoft_label > .xdsoft_select > div > .xdsoft_option.xdsoft_current {
+      background: $gold;
+      box-shadow: none;
+      color: $jet;
+    }
+  }
+
+  // Tooltips
+  .tippy-box {
+    background-color: $forum-header;
+    color: $beige;
+  }
+
+  .tippy-arrow {
+    color: $forum-header;
+  }
+}
+
+// Only the round emblem fits beside the menu in narrow or zoomed windows
+@media screen and (max-width: 1000px) {
+  #header h1 img {
+    object-fit: cover;
+    object-position: left;
+    width: 24px;
+  }
+}
+
+@media print {
+  #site_title_image {
+    height: 32px;
+  }
 }
