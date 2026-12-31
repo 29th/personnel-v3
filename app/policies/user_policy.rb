@@ -49,6 +49,11 @@ class UserPolicy < ApplicationPolicy
     user&.has_permission?("admin")
   end
 
+  # Editing a member's name or rank redraws the coat as well
+  def redraw_service_coat?
+    update?
+  end
+
   def update_forum_roles?
     # Support record being the User class or an instance of a User,
     # which is needed by admin batch action
