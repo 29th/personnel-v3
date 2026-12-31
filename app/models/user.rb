@@ -4,7 +4,7 @@ class User < ApplicationRecord
 
   self.table_name = "members"
   self.ignored_columns = %w[status primary_assignment_id im_type im_handle city]
-  audited max_audits: 10
+  audited max_audits: 10, except: :service_coat_data # redrawn often, would push out real changes
   friendly_id :slug_candidates
 
   has_many :assignments, dependent: :delete_all, foreign_key: "member_id"

@@ -12,6 +12,11 @@ class MaintenanceTasksAccessTest < ActionDispatch::IntegrationTest
     get "/maintenance_tasks"
 
     assert_response :success
+
+    get "/maintenance_tasks/tasks/Maintenance::RedrawServiceCoatsTask"
+
+    assert_response :success
+    assert_select "[name=?]", "task[include_honorably_discharged]"
   end
 
   test "returns not found for signed-in users without admin permission" do

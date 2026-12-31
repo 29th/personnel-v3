@@ -131,6 +131,20 @@ ActiveAdmin.register User do
     link_to "Update forum roles", update_forum_roles_manage_user_path(resource), method: :post
   end
 
+  member_action :redraw_service_coat, method: :post do
+    authorize! :redraw_service_coat, resource
+    GenerateServiceCoatJob.perform_now(resource) # synchronous to provide immediate feedback
+    redirect_to resource_path, notice: "Service coat redrawn"
+  rescue GenerateServiceCoatJob::ServiceCoatGenerationError, Faraday::Error => error
+    Rails.error.report(error, handled: true, context: {member_id: resource.id})
+    redirect_to resource_path, alert: "The service coat could not be redrawn. Please try again later."
+  end
+
+  action_item :redraw_service_coat, only: :show,
+    if: proc { authorized?(:redraw_service_coat, resource) } do
+    link_to "Redraw service coat", redraw_service_coat_manage_user_path(resource), method: :post
+  end
+
   action_item :view_on_site, only: :show do
     link_to "View on site", user_path(user)
   end

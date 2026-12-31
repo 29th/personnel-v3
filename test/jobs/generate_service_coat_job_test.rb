@@ -31,6 +31,17 @@ class GenerateServiceCoatJobTest < ActiveSupport::TestCase
     assert_equal FAKE_PNG, user.service_coat.read
   end
 
+  test "does not add to the member's history" do
+    user = create(:user)
+    stub_request(:post, "#{BASE_URL}/").to_return(status: 200, body: FAKE_PNG,
+      headers: {"Content-Type" => "image/png"})
+
+    assert_no_difference(-> { user.audits.count }) { GenerateServiceCoatJob.perform_now(user) }
+    assert user.reload.service_coat.present?
+
+    assert_difference(-> { user.audits.count }, 1) { user.update!(first_name: "Newname") }
+  end
+
   %i[general dishonorable].each do |type|
     test "only sends awards since the latest #{type} discharge" do
       user = create(:user)
